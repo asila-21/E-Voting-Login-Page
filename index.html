@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>E-Voting System | Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #243047;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    background: #eaf0ff;
+    color: #2449a5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+    color: #172b4d;
+}
+
+.subtitle {
+    color: #788397;
+    font-size: 14px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 22px;
+    color: #263754;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-group {
+    margin-bottom: 19px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d9deea;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #3156a5;
+    box-shadow: 0 0 0 3px rgba(49,86,165,0.1);
+}
+
+.password-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0 22px;
+    font-size: 13px;
+}
+
+.show-password {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.show-password input {
+    width: auto;
+}
+
+a {
+    color: #3156a5;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #2449a5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #19377f;
+}
+
+.otp-btn {
+    margin-bottom: 15px;
+    background: #edf1fa;
+    color: #2449a5;
+    border: 1px solid #d8e0f1;
+}
+
+.otp-btn:hover {
+    background: #e0e8fa;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 28px;
+    color: #929baa;
+    font-size: 12px;
+}
+
+.reset-section {
+    border-top: 1px solid #eee;
+    margin-top: 25px;
+    padding-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">✓</div>
+
+    <h1>E-Voting System</h1>
+
+    <p class="subtitle">
+        Secure and reliable online voting portal.
+    </p>
+
+    <h2>Voter Login</h2>
+
+    <form id="loginForm">
+
+        <div class="input-group">
+            <label>Voter ID</label>
+            <input type="text" id="username"
+            placeholder="Enter your Voter ID" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password"
+            placeholder="Enter your password" required>
+        </div>
+
+        <div class="password-options">
+
+            <label class="show-password">
+                <input type="checkbox" id="showPass">
+                Show password
+            </label>
+
+            <a onclick="showReset()">Forgot Password?</a>
+
+        </div>
+
+        <button type="button" class="otp-btn"
+        onclick="getOTP()">Get OTP</button>
+
+        <div class="input-group hidden" id="otpArea">
+            <label>Enter OTP</label>
+            <input type="text" id="otp"
+            placeholder="Enter 6-digit OTP"
+            maxlength="6">
+        </div>
+
+        <button type="submit">Login</button>
+
+        <p class="message" id="message"></p>
+
+    </form>
+
+    <div class="reset-section hidden" id="resetSection">
+
+        <h2>Reset Password</h2>
+
+        <div class="input-group">
+            <label>Voter ID</label>
+            <input type="text" id="resetID"
+            placeholder="Enter your Voter ID">
+        </div>
+
+        <button class="otp-btn" onclick="resetOTP()">
+            Get Reset OTP
+        </button>
+
+        <div class="input-group">
+            <label>Enter OTP</label>
+            <input type="text" id="resetCode"
+            placeholder="Enter OTP">
+        </div>
+
+        <div class="input-group">
+            <label>New Password</label>
+            <input type="password" id="newPassword"
+            placeholder="Enter new password">
+        </div>
+
+        <button onclick="changePassword()">
+            Reset Password
+        </button>
+
+        <p class="message" id="resetMessage"></p>
+
+    </div>
+
+    <div class="footer">
+        © 2026 E-Voting System. All rights reserved.
+    </div>
+
+</div>
+
+<script>
+
+let generatedOTP = "";
+let resetGeneratedOTP = "";
+let currentPassword = "Vote@123";
+
+document.getElementById("showPass").addEventListener(
+"change", function() {
+    document.getElementById("password").type =
+    this.checked ? "text" : "password";
+});
+
+function getOTP() {
+
+    if (!document.getElementById("username").value.trim()) {
+        alert("Please enter your Voter ID first.");
+        return;
+    }
+
+    generatedOTP = String(
+        Math.floor(100000 + Math.random() * 900000)
+    );
+
+    document.getElementById("otpArea").classList.remove("hidden");
+
+    alert("Demo OTP: " + generatedOTP);
+}
+
+document.getElementById("loginForm").addEventListener(
+"submit", function(e) {
+
+    e.preventDefault();
+
+    let user = document.getElementById("username").value.trim();
+    let pass = document.getElementById("password").value;
+    let otp = document.getElementById("otp").value;
+
+    if (user !== "VOTER001" || pass !== currentPassword) {
+        document.getElementById("message").textContent =
+        "Invalid Voter ID or Password.";
+        return;
+    }
+
+    if (!generatedOTP || otp !== generatedOTP) {
+        document.getElementById("message").textContent =
+        "Please enter the correct OTP.";
+        return;
+    }
+
+    alert("Login Successful!");
+
+    window.location.href = "voting.html";
+
+});
+
+function showReset() {
+    document.getElementById("resetSection")
+    .classList.remove("hidden");
+}
+
+function resetOTP() {
+
+    let id = document.getElementById("resetID").value.trim();
+
+    if (id !== "VOTER001") {
+        alert("Invalid Voter ID.");
+        return;
+    }
+
+    resetGeneratedOTP = String(
+        Math.floor(100000 + Math.random() * 900000)
+    );
+
+    alert("Demo Reset OTP: " + resetGeneratedOTP);
+}
+
+function changePassword() {
+
+    let otp = document.getElementById("resetCode").value;
+    let newPass = document.getElementById("newPassword").value;
+
+    if (!resetGeneratedOTP || otp !== resetGeneratedOTP) {
+        document.getElementById("resetMessage").textContent =
+        "Invalid OTP.";
+        return;
+    }
+
+    if (newPass.length < 6) {
+        document.getElementById("resetMessage").textContent =
+        "Password must contain at least 6 characters.";
+        return;
+    }
+
+    currentPassword = newPass;
+    resetGeneratedOTP = "";
+
+    document.getElementById("resetMessage").textContent =
+    "Password changed successfully!";
+
+}
+
+</script>
+
+</body>
+  </html>
